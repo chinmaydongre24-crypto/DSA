@@ -1,38 +1,49 @@
 class Solution {
 public:
-    void sort(vector<int>& nums,int s,int e)
+    void sortColors(vector<int>& nums)
     {
-        if(s>=e)
+        int start = 0;
+        int end = nums.size() - 1;
+
+        // Pass 1: Move zeros to the beginning
+        while(start < end)
         {
-            return ;
-        }
-        int pivot=nums[s+(e-s)/2];
-        int i=s;
-        int j=s;
-        int k=e;
-        while(j<=k)
-        {
-            if(nums[j]<pivot)
+            if(nums[start] == 0)
             {
-                swap(nums[i],nums[j]);
-                i++;
-                j++;
+                start++;
             }
-            else if(nums[j]>pivot)
+            else if(nums[end] == 0)
             {
-                swap(nums[j],nums[k]);
-                k--;
+                swap(nums[start], nums[end]);
+                start++;
+                end--;
             }
             else
             {
-                j++;
+                end--;
             }
-            sort(nums,s,i-1);
-            sort(nums,k+1,e);
         }
-    }
-    void sortColors(vector<int>& nums)
-    {
-        sort(nums,0,nums.size()-1);
+
+        // Pass 2: Move twos to the end
+        start = 0;
+        end = nums.size() - 1;
+
+        while(start < end)
+        {
+            if(nums[start] == 2 && nums[end] != 2)
+            {
+                swap(nums[start], nums[end]);
+                start++;
+                end--;
+            }
+            else if(nums[start] != 2)
+            {
+                start++;
+            }
+            else
+            {
+                end--;
+            }
+        }
     }
 };
