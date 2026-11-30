@@ -18,6 +18,7 @@ public:
                 negative+=2;
             }
         }   
-        return arr;     
+        nums=arr;
+        return nums;     
     }
 };
